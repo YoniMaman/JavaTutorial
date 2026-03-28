@@ -1,0 +1,27 @@
+description: |
+  Java tutorial project. Simple Java application for learning Java programming concepts.
+  This configuration is a template for running Shannon security analysis.
+
+# Authentication configuration (update for your deployed web app)
+# auth:
+#   login_type: form
+#   login_url: https://your-app.com/login
+#   credentials:
+#     username: testuser
+#     password: testpassword
+#   login_flow:
+#     - Fill in the username field with $username
+#     - Fill in the password field with $password
+#     - Click the Login button
+#   success_condition: URL contains /dashboard
+
+rules:
+  avoid:
+    - /admin
+    - /api/internal
+  # focus:
+  #   - /api
+  #   - /auth
+
+pipeline:
+  max_concurrent_pipelines: 2
