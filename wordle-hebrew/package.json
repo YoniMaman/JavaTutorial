@@ -1,0 +1,13 @@
+{
+  "name": "wordle-hebrew-kids",
+  "version": "1.0.0",
+  "description": "משחק וורדל בעברית לילדים",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "socket.io": "^4.7.2"
+  }
+}

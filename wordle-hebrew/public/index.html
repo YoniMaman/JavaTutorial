@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>וורדל עברית 🎉</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- LOBBY SCREEN -->
+  <div id="screen-lobby" class="screen active">
+    <div class="logo">
+      <h1>🔤 וורדל עברית</h1>
+      <p class="subtitle">משחק ניחוש מילים לילדים</p>
+    </div>
+    <div class="card">
+      <input id="player-name" type="text" placeholder="השם שלך" maxlength="12" autocomplete="off">
+      <div class="btn-row">
+        <button id="btn-create" class="btn btn-primary">צור חדר חדש</button>
+      </div>
+      <div class="divider">- או -</div>
+      <div class="join-row">
+        <input id="room-code-input" type="text" placeholder="קוד חדר" maxlength="4" style="text-transform:uppercase">
+        <button id="btn-join" class="btn btn-secondary">הצטרף</button>
+      </div>
+    </div>
+    <div id="lobby-error" class="error-msg"></div>
+  </div>
+
+  <!-- WAITING ROOM -->
+  <div id="screen-waiting" class="screen">
+    <h2>חדר: <span id="room-code-display"></span></h2>
+    <p class="hint">שתף את הקוד עם חברים ברשת שלך</p>
+
+    <div id="host-controls" class="card hidden">
+      <h3>בחר נושא:</h3>
+      <div id="topic-buttons" class="topic-grid"></div>
+      <button id="btn-start" class="btn btn-success" disabled>התחל משחק!</button>
+    </div>
+    <div id="guest-waiting" class="card hidden">
+      <p>ממתין שהמנחה יבחר נושא...</p>
+    </div>
+
+    <div class="card">
+      <h3>שחקנים בחדר:</h3>
+      <ul id="player-list"></ul>
+    </div>
+    <div id="waiting-msg" class="info-msg"></div>
+  </div>
+
+  <!-- GAME SCREEN -->
+  <div id="screen-game" class="screen">
+    <div class="game-header">
+      <div>
+        <span id="game-topic-label" class="topic-badge"></span>
+        <span id="attempts-label" class="attempts-label"></span>
+      </div>
+      <div id="mini-scoreboard"></div>
+    </div>
+
+    <div id="grid-container"></div>
+
+    <div id="game-message" class="game-message"></div>
+
+    <div id="keyboard" class="keyboard"></div>
+  </div>
+
+  <!-- RESULTS SCREEN -->
+  <div id="screen-results" class="screen">
+    <h2>סוף המשחק! 🎊</h2>
+    <div class="card">
+      <p>המילה הייתה: <strong id="result-word" class="result-word"></strong></p>
+      <div id="results-list"></div>
+    </div>
+    <div id="host-again" class="hidden">
+      <button id="btn-play-again" class="btn btn-primary">שחק שוב</button>
+    </div>
+    <div id="guest-again" class="hidden">
+      <p>ממתין שהמנחה יתחיל משחק חדש...</p>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
